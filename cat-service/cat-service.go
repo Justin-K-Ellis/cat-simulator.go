@@ -29,6 +29,26 @@ func UpdateName(cat *Cat, newName string) {
 }
 
 func Describe(cat *Cat) string {
-	description := fmt.Sprintf("%v is a %v cat and has a happiness level of %v.", cat.Name, cat.Color, cat.HappinessLevel)
+	var pronoun string
+	switch cat.Sex {
+	case "male":
+		pronoun = "he"
+	case "female":
+		pronoun = "she"
+	default:
+		pronoun = "they"
+	}
+	
+	var haveHas string
+	if pronoun == "they" {
+		haveHas = "have"
+	} else {
+		haveHas = "has"
+	}
+	
+	description := fmt.Sprintf(
+		"%v is a %v cat and %v %v a happiness level of %v.", 
+		cat.Name, cat.Color, pronoun, haveHas, cat.HappinessLevel,
+	)
 	return description
 }
