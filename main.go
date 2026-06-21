@@ -7,8 +7,6 @@ import (
 	lib "github.com/Justin-K-Ellis/cat-simulator.go/lib"
 )
 
-
-
 func main() {
 	fmt.Println("Weclome to Cat Simulator (Go Edition).")
 	fmt.Println("First, tell me about your cat.")
@@ -19,6 +17,7 @@ func main() {
 
 	cat := catService.Create(name, color, sex)
 	fmt.Println("Cat created!")
-	description := catService.Describe(&cat)
+	description := catService.Describe(cat)
 	fmt.Println(description)
 }
+

@@ -3,22 +3,22 @@ package catService
 import "fmt"
 
 type Cat struct {
-	Name string
-	Color string 
-	Sex string 
-	IsNeutered bool
+	Name           string
+	Color          string
+	Sex            string
+	IsNeutered     bool
 	HappinessLevel int
-	IsPurring bool
+	IsPurring      bool
 }
 
 func Create(name string, color string, sex string) Cat {
-	cat := Cat {
-		Name: name,
-		Color: color,
-		Sex: sex,
-		IsNeutered: false,
+	cat := Cat{
+		Name:           name,
+		Color:          color,
+		Sex:            sex,
+		IsNeutered:     false,
 		HappinessLevel: 1,
-		IsPurring: false,
+		IsPurring:      false,
 	}
 
 	return cat
@@ -28,7 +28,7 @@ func UpdateName(cat *Cat, newName string) {
 	cat.Name = newName
 }
 
-func Describe(cat *Cat) string {
+func Describe(cat Cat) string {
 	var pronoun string
 	switch cat.Sex {
 	case "male":
@@ -38,17 +38,28 @@ func Describe(cat *Cat) string {
 	default:
 		pronoun = "they"
 	}
-	
+
 	var haveHas string
 	if pronoun == "they" {
 		haveHas = "have"
 	} else {
 		haveHas = "has"
 	}
-	
+
+	var purringStatus string
+	if cat.IsPurring {
+		purringStatus = "is purring"
+	} else {
+		purringStatus = "is not purring"
+	}
+
 	description := fmt.Sprintf(
-		"%v is a %v cat and %v %v a happiness level of %v.", 
+		"%v is a %v cat and %v %v a happiness level of %v. ",
 		cat.Name, cat.Color, pronoun, haveHas, cat.HappinessLevel,
+	)
+	description += fmt.Sprintf(
+		"Currently, %v %v.", pronoun, purringStatus,
 	)
 	return description
 }
+
