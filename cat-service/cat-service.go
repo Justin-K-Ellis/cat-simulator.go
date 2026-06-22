@@ -1,6 +1,9 @@
 package catService
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 type Cat struct {
 	Name           string
@@ -26,6 +29,27 @@ func Create(name string, color string, sex string) Cat {
 
 func UpdateName(cat *Cat, newName string) {
 	cat.Name = newName
+}
+
+func Feed(cat *Cat) {
+	err := UpdateHappiness(cat, "increase", 2)
+	if err != nil {
+		fmt.Println("Error, unable to feed cat.")
+		fmt.Println(err)
+	}
+	fmt.Printf("%v liked that.", cat.Name)
+}
+
+func UpdateHappiness(cat *Cat, mode string, amount int) error {
+	if mode != "increase" && mode != "decrease" {
+		return errors.New("Mode must be either 'increase' or 'decrease'.")
+	} else if mode == "increase" {
+		cat.HappinessLevel += amount
+		return nil
+	} else {
+		cat.HappinessLevel -= amount
+		return nil
+	}
 }
 
 func Describe(cat Cat) string {
