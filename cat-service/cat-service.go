@@ -30,6 +30,9 @@ func UpdateName(cat *Cat, newName string) {
 
 func Describe(cat Cat) string {
 	var pronoun string
+	var haveHas string
+	var purringStatus string
+
 	switch cat.Sex {
 	case "male":
 		pronoun = "he"
@@ -39,14 +42,12 @@ func Describe(cat Cat) string {
 		pronoun = "they"
 	}
 
-	var haveHas string
 	if pronoun == "they" {
 		haveHas = "have"
 	} else {
 		haveHas = "has"
 	}
 
-	var purringStatus string
 	if cat.IsPurring {
 		purringStatus = "is purring"
 	} else {
@@ -62,4 +63,3 @@ func Describe(cat Cat) string {
 	)
 	return description
 }
-
