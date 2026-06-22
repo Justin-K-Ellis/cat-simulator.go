@@ -37,6 +37,15 @@ func Feed(cat *Cat) {
 		fmt.Println("Error, unable to feed cat.")
 		fmt.Println(err)
 	}
+	fmt.Printf("%v liked really that.", cat.Name)
+}
+
+func Pet(cat *Cat) {
+	err := UpdateHappiness(cat, "increase", 1)
+	if err != nil {
+		fmt.Println("Error, unable to pet cat.")
+		fmt.Println(err)
+	}
 	fmt.Printf("%v liked that.", cat.Name)
 }
 
