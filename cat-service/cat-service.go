@@ -37,7 +37,7 @@ func Feed(cat *Cat) {
 		fmt.Println("Error, unable to feed cat.")
 		fmt.Println(err)
 	}
-	fmt.Printf("%v liked really that.", cat.Name)
+	fmt.Printf("%v liked really that.\n", cat.Name)
 }
 
 func Pet(cat *Cat) {
@@ -120,7 +120,7 @@ func Describe(cat *Cat) string {
 		cat.Name, cat.Color, pronoun, haveHas, cat.HappinessLevel,
 	)
 	description += fmt.Sprintf(
-		"Currently, %v %v.", pronoun, purringStatus,
+		"Currently, %v %v.\n", pronoun, purringStatus,
 	)
 	return description
 }

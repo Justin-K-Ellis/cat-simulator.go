@@ -16,8 +16,9 @@ func main() {
 	var sex string = lib.ReadLine("Sex: ")
 
 	cat := catService.Create(name, color, sex)
-	fmt.Println("Cat created!")
-	description := catService.Describe(&cat)
+	fmt.Printf("%v the cat created!\n", cat.Name)
+
 	catService.Feed(&cat)
+	description := catService.Describe(&cat)
 	fmt.Println(description)
 }
