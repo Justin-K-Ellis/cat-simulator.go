@@ -17,7 +17,7 @@ func main() {
 
 	cat := catService.Create(name, color, sex)
 	fmt.Println("Cat created!")
-	description := catService.Describe(cat)
+	description := catService.Describe(&cat)
+	catService.Feed(&cat)
 	fmt.Println(description)
 }
-

@@ -54,14 +54,42 @@ func UpdateHappiness(cat *Cat, mode string, amount int) error {
 		return errors.New("Mode must be either 'increase' or 'decrease'.")
 	} else if mode == "increase" {
 		cat.HappinessLevel += amount
+		if cat.HappinessLevel >= 5 {
+			updatePurring(cat, "start")
+		}
 		return nil
 	} else {
 		cat.HappinessLevel -= amount
+		if cat.HappinessLevel < 5 {
+			updatePurring(cat, "stop")
+		}
 		return nil
 	}
 }
 
-func Describe(cat Cat) string {
+func Neuter(cat *Cat) {
+	if cat.IsNeutered {
+		fmt.Printf("%v is already neutered!", cat.Name)
+	} else {
+		cat.IsNeutered = true
+		cat.HappinessLevel = 0
+		fmt.Printf("%v: Meeooowwww!", cat.Name)
+		updatePurring(cat, "stop")
+	}
+}
+
+func updatePurring(cat *Cat, mode string) {
+	if cat.IsPurring && mode == "stop" {
+		cat.IsPurring = false
+		fmt.Printf("%v stopped purring :(", cat.Name)
+	}
+	if !cat.IsPurring && mode == "start" {
+		cat.IsPurring = true
+		fmt.Printf("%v started purring!", cat.Name)
+	}
+}
+
+func Describe(cat *Cat) string {
 	var pronoun string
 	var haveHas string
 	var purringStatus string
